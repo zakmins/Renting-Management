@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream-100 text-brown-900 font-sans antialiased;
+    @apply dark:bg-night-500 dark:text-cream-100;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+
+  /* Smooth, calm theme transition */
+  body,
+  .theme-transition {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+
+  /* Accessible focus ring */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-clay-400 ring-offset-2 ring-offset-cream-100 dark:ring-offset-night-500;
+  }
+
+  /* Warm, slim scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cream-300 dark:bg-night-200;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-clay-200 dark:bg-night-100;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-card dark:bg-night-300 rounded-2xl shadow-cozy border border-cream-200/70 dark:border-night-200/60;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-150
+           focus-visible:ring-2 focus-visible:ring-clay-400 disabled:opacity-50 disabled:pointer-events-none
+           active:scale-[0.97] select-none;
+  }
+  .btn-primary {
+    @apply btn bg-clay-500 text-cream-50 hover:bg-clay-600 shadow-cozy-sm;
+  }
+  .btn-secondary {
+    @apply btn bg-cream-200 text-brown-700 hover:bg-cream-300
+           dark:bg-night-200 dark:text-cream-100 dark:hover:bg-night-100;
+  }
+  .btn-ghost {
+    @apply btn text-brown-500 hover:bg-cream-200 dark:text-brown-100 dark:hover:bg-night-200;
+  }
+  .btn-danger {
+    @apply btn bg-rose-100 text-rose-700 hover:bg-rose-200
+           dark:bg-rose-500/15 dark:text-rose-300 dark:hover:bg-rose-500/25;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+  .btn-md {
+    @apply px-4 py-2.5 text-sm;
+  }
+  .btn-lg {
+    @apply px-5 py-3 text-base;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-cream-300 bg-cream-50 px-3.5 py-2.5 text-brown-900
+           placeholder:text-brown-300 transition-colors
+           focus:border-clay-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-clay-400/30
+           dark:border-night-200 dark:bg-night-400 dark:text-cream-100 dark:placeholder:text-brown-300
+           dark:focus:border-clay-400 dark:focus:bg-night-300;
+  }
+  .label {
+    @apply block text-sm font-semibold text-brown-700 dark:text-cream-200 mb-1.5;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold;
+  }
+}
+
+/* ---------- Print stylesheet (invoice / booking confirmation) ---------- */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}
